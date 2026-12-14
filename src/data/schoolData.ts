@@ -26,11 +26,12 @@ export interface Testimonial {
 }
 
 export const NAV_LINKS = [
-  { href: '#filosofi', label: 'Tentang Kami' },
-  { href: '#jenjang', label: 'Jenjang Pendidikan' },
-  { href: '#keunggulan', label: 'Kurikulum & Adab' },
-  { href: '#suara', label: 'Berita' },
-  { href: '#ppdb', label: 'PPDB' },
+  { href: '/#filosofi', label: 'Tentang Kami', routePage: 'home' as const },
+  { href: '/#jenjang', label: 'Jenjang', routePage: 'home' as const },
+  { href: '/#keunggulan', label: 'Kurikulum & Adab', routePage: 'home' as const },
+  { href: '/berita', label: 'Berita', routePage: 'news' as const },
+  { href: '/galeri', label: 'Galeri', routePage: 'gallery' as const },
+  { href: '/#ppdb', label: 'PPDB', routePage: 'home' as const },
 ] as const;
 
 export const HERO_HIGHLIGHTS = [

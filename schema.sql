@@ -254,15 +254,44 @@ create table if not exists public.news_posts (
   title text not null,
   excerpt text not null,
   content text not null,
+  pull_quote text,
   category text not null default 'Kegiatan Kampus',
   cover_image_url text,
   cover_image_alt text,
   author_id uuid references public.admin_profiles (id) on delete set null,
+  author_name text not null default 'Redaksi Aksara Hikmah',
+  author_role text not null default 'Tim Kurikulum & Literasi',
+  read_time_minutes integer not null default 4 check (read_time_minutes > 0),
+  is_featured boolean not null default false,
   is_published boolean not null default false,
   published_at timestamptz,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now())
 );
+
+-- 12b. GALLERY ITEMS (Galeri Dokumentasi Kampus)
+create table if not exists public.gallery_items (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  category text not null default 'Kegiatan Belajar',
+  caption text not null,
+  unit_label text not null default 'Kampus Terpadu',
+  taken_at_label text not null default '2026',
+  image_url text not null,
+  image_alt text not null,
+  sort_order integer not null default 0,
+  is_published boolean not null default true,
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_gallery_items_published_order
+  on public.gallery_items (sort_order)
+  where is_published = true;
+
+create trigger trg_gallery_items_updated_at
+  before update on public.gallery_items
+  for each row execute function public.set_updated_at();
 
 create index if not exists idx_news_posts_published
   on public.news_posts (published_at desc)
@@ -373,6 +402,7 @@ alter table public.school_programs enable row level security;
 alter table public.ppdb_steps enable row level security;
 alter table public.testimonials enable row level security;
 alter table public.news_posts enable row level security;
+alter table public.gallery_items enable row level security;
 alter table public.campus_visit_requests enable row level security;
 alter table public.ppdb_applications enable row level security;
 
@@ -473,6 +503,17 @@ create policy "Public can read published news posts"
 
 create policy "Staff can manage news posts"
   on public.news_posts for all
+  to authenticated
+  using (public.is_staff())
+  with check (public.is_staff());
+
+create policy "Public can read published gallery items"
+  on public.gallery_items for select
+  to anon, authenticated
+  using (is_published = true or public.is_staff());
+
+create policy "Staff can manage gallery items"
+  on public.gallery_items for all
   to authenticated
   using (public.is_staff())
   with check (public.is_staff());
@@ -784,3 +825,153 @@ select * from (values
   )
 ) as v(quote, author_name, author_role, unit_code, sort_order)
 where not exists (select 1 from public.testimonials);
+
+insert into public.news_posts (
+  slug, title, excerpt, content, pull_quote, category, cover_image_url, cover_image_alt, author_name, author_role, read_time_minutes, is_featured, is_published, published_at
+) values
+  (
+    'merawat-tradisi-literasi-dan-halaqah-pagi',
+    'Merawat Tradisi Literasi dan Halaqah Pagi Sebelum Jam Pelajaran Pertama',
+    'Bagaimana tiga puluh menit hening di paviliun kayu membentuk ketenangan batin dan kejernihan nalar siswa sebelum memasuki kelas sains maupun bahasa.',
+    E'Setiap pagi pukul tujuh tepat, halaman kampus Yayasan Aksara Hikmah Indonesia di Cimenyan masih diselimuti kabut tipis pegunungan. Sebelum papan tulis diisi rumus matematika atau catatan eksperimen laboratorium, siswa dan guru berkumpul di paviliun kayu terbuka untuk menjalani halaqah pagi dan pembacaan sunyi.\n\nRitme ini dirancang bukan sebagai seremonial rutin semata, melainkan sebagai jeda sadar agar anak-anak hadir utuh secara ruhani sebelum memikul beban intelektual sepanjang hari. Dalam sesi ini, siswa membaca ayat Al-Qur''an secara tartil beserta terjemahan tematiknya, lalu menuliskan satu refleksi pendek di jurnal harian mereka.\n\nPara pendidik mengamati bahwa kebiasaan memulai hari dengan ketenangan berdampak langsung pada kualitas dialog di dalam kelas. Siswa lebih sabar menyimak pendapat teman, berani mengajukan pertanyaan yang jernih, dan tidak tergesa-gesa menyimpulkan persoalan.',
+    'Ilmu yang masuk ke dalam hati yang tenang akan tumbuh menjadi hikmah, bukan sekadar hafalan ujian.',
+    'Gagasan & Adab',
+    '/images/bento_tahfidz.jpg',
+    'Suasana pagi yang tenang di ruang tahfidz berarsitektur kayu jati Aksara Hikmah',
+    'Ustadz Ahmad Fauzan, M.Pd.',
+    'Direktur Kurikulum & Adab',
+    5,
+    true,
+    true,
+    '2026-11-28T07:00:00Z'
+  ),
+  (
+    'ekspedisi-botani-cimenyan-riset-siswa-smp',
+    'Ekspedisi Botani Lereng Cimenyan: Catatan Lapangan Peneliti Muda SMP',
+    'Siswa kelas VIII mendokumentasikan dua belas spesies tumbuhan penutup tanah di sekitar kampus untuk proyek konservasi air hujan terpadu.',
+    E'Selama empat pekan terakhir, kelas riset terapan SMP Aksara Hikmah mengubah lereng hijau di sisi timur kampus menjadi laboratorium terbuka. Berbekal kaca pembesar, buku sketsa lapangan, dan perangkat ukur kelembapan tanah sederhana, kelompok kecil siswa meneliti kemampuan akar tanaman lokal dalam menahan erosi.\n\nAlih-alih hanya menyalin definisi dari buku teks biologi, setiap kelompok diminta merumuskan pertanyaan penelitian mereka sendiri, mengambil sampel daun secara etis, lalu menyusun laporan tertulis berbahasa Indonesia baku yang dipresentasikan di hadapan guru dan wali murid.\n\nHasil pendataan siswa ini selanjutnya dimanfaatkan oleh tim pengelola kebun sekolah sebagai acuan penataan zona resapan baru di area kampus hijau seluas 4,2 hektare.',
+    'Alam sekitar adalah kitab terbuka yang menunggu untuk dibaca dengan ketekunan dan rasa tanggung jawab.',
+    'Riset Siswa',
+    '/images/unit_smp.jpg',
+    'Siswa SMP Aksara Hikmah mengamati spesimen daun dan menulis catatan riset laboratorium',
+    'Nadia Rahmawati, S.Si.',
+    'Koordinator Riset Sains SMP',
+    4,
+    false,
+    true,
+    '2026-11-19T08:30:00Z'
+  ),
+  (
+    'pembukaan-tur-kampus-privat-ppdb-2026-2027',
+    'Jadwal Observasi & Tur Kampus Privat PPDB 2026/2027 Resmi Dibuka',
+    'Ayah dan Bunda kini dapat menjadwalkan kunjungan keluarga setiap Selasa dan Sabtu pagi untuk melihat langsung ritme kelas PAUD hingga SMA Boarding.',
+    E'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 di Yayasan Aksara Hikmah Indonesia diawali dengan tahap pengenalan menyeluruh melalui Tur Kampus Privat. Kami membatasi jumlah keluarga dalam setiap sesi agar dialog bersama pimpinan unit berlangsung akrab dan mendalam.\n\nSelama kunjungan 90 menit, orang tua akan diajak menyusuri ruang belajar bernuansa kayu jati, perpustakaan, kebun pangan sekolah, hingga area asrama SMA Boarding. Tim pendidik juga membuka ruang diskusi terbuka mengenai kesiapan tumbuh kembang ananda serta keselarasan visi pengasuhan di rumah dan sekolah.',
+    null,
+    'Warta PPDB',
+    '/images/hero_campus.jpg',
+    'Halaman kampus Yayasan Aksara Hikmah Indonesia dengan arsitektur paviliun kayu di pagi hari',
+    'Tim Admisi Yayasan',
+    'Sekretariat PPDB Aksara Hikmah',
+    3,
+    false,
+    true,
+    '2026-11-04T06:00:00Z'
+  )
+on conflict (slug) do nothing;
+
+insert into public.gallery_items (
+  title, category, caption, unit_label, taken_at_label, image_url, image_alt, sort_order
+)
+select * from (values
+  (
+    'Pagi Teduh di Pelataran Utama',
+    'Arsitektur & Ruang',
+    'Sinar matahari pagi menyentuh selasar kayu jati dan taman hijau yang menghubungkan paviliun kelas utama.',
+    'Kampus Terpadu',
+    'November 2026',
+    '/images/hero_campus.jpg',
+    'Suasana pagi di halaman kampus Yayasan Aksara Hikmah Indonesia dengan arsitektur kayu jati dan pepohonan rindang',
+    1
+  ),
+  (
+    'Paviliun Tahfidz & Halaqah',
+    'Tahfidz & Adab',
+    'Ruang terbuka dengan kisi-kisi kayu alami untuk menjaga sirkulasi udara sekaligus menghadirkan suasana khusyuk saat tadabbur Al-Qur''an.',
+    'Seluruh Jenjang',
+    'Oktober 2026',
+    '/images/bento_tahfidz.jpg',
+    'Ruang tahfidz berarsitektur kayu jati dengan pencahayaan pagi yang tenang',
+    2
+  ),
+  (
+    'Eksperimen Botani Siswa SMP',
+    'Riset & Alam',
+    'Kolaborasi kelompok siswa mengidentifikasi struktur tulang daun dan mencatat pengamatan laboratorium secara langsung.',
+    'SMP',
+    'November 2026',
+    '/images/unit_smp.jpg',
+    'Siswa SMP berkolaborasi pada proyek riset sains dan literasi',
+    3
+  ),
+  (
+    'Eksplorasi Geometri Kayu PAUD',
+    'Kegiatan Belajar',
+    'Media belajar berbahan kayu alami melatih kepekaan motorik halus, pola, dan kesabaran anak sejak usia dini.',
+    'TK / PAUD',
+    'Oktober 2026',
+    '/images/unit_paud.jpg',
+    'Kegiatan menyusun balok kayu edukatif untuk melatih motorik dan rasa ingin tahu anak PAUD',
+    4
+  ),
+  (
+    'Sudut Baca & Perpustakaan Cahaya',
+    'Arsitektur & Ruang',
+    'Koleksi literatur lintas bahasa tertata di rak kayu terbuka untuk menumbuhkan kebiasaan membaca mandiri.',
+    'SD – SMA',
+    'September 2026',
+    '/images/philosophy_study.jpg',
+    'Ruang perpustakaan Aksara Hikmah dengan rak buku kayu dan meja baca yang diterangi cahaya pagi',
+    5
+  ),
+  (
+    'Koleksi Spesimen Rumah Kaca',
+    'Riset & Alam',
+    'Tanaman sukulen dan flora lokal dirawat oleh tim riset siswa sebagai bagian dari pembelajaran ekologi terapan.',
+    'SD & SMP',
+    'Oktober 2026',
+    '/images/bento_science.jpg',
+    'Koleksi tanaman botani di rumah kaca sekolah sebagai media pengamatan riset sains siswa',
+    6
+  ),
+  (
+    'Jurnal Refleksi Pagi Siswa',
+    'Kegiatan Belajar',
+    'Setiap siswa SD membiasakan menulis gagasan singkat dengan tulisan tangan yang rapi sebelum memulai proyek kelompok.',
+    'SD',
+    'November 2026',
+    '/images/unit_sd.jpg',
+    'Buku jurnal refleksi dan pensil kayu di atas meja belajar siswa SD Aksara Hikmah',
+    7
+  ),
+  (
+    'Pustaka Riset SMA Boarding',
+    'Tahfidz & Adab',
+    'Kajian kitab klasik dan literatur sains modern menjadi bekal siswa asrama menyiapkan karya tulis akhir.',
+    'SMA / Boarding',
+    'September 2026',
+    '/images/unit_sma.jpg',
+    'Tumpukan buku literatur dan referensi riset ilmiah bagi siswa SMA Boarding Aksara Hikmah',
+    8
+  ),
+  (
+    'Teras Hijau & Koridor Terbuka',
+    'Arsitektur & Ruang',
+    'Koridor antar ruang kelas dirancang menyatu dengan vegetasi tropis agar anak bergerak bebas di ruang yang sehat.',
+    'Kampus Terpadu',
+    'Agustus 2026',
+    '/images/bento_campus.jpg',
+    'Halaman terbuka kampus yang asri dengan tanaman tropis rindang dan pencahayaan alami',
+    9
+  )
+) as v(title, category, caption, unit_label, taken_at_label, image_url, image_alt, sort_order)
+where not exists (select 1 from public.gallery_items);

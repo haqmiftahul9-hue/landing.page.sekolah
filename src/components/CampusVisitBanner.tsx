@@ -3,13 +3,19 @@ import { MagneticButton } from './MagneticButton';
 
 interface CampusVisitBannerProps {
   onOpenVisitModal: () => void;
+  fadeOnScroll?: boolean;
 }
 
-export function CampusVisitBanner({ onOpenVisitModal }: CampusVisitBannerProps) {
+export function CampusVisitBanner({
+  onOpenVisitModal,
+  fadeOnScroll = true,
+}: CampusVisitBannerProps) {
   return (
     <section
       id="kunjungan"
-      className="px-gutter-lg lg:px-gutter-xl pb-section-md max-w-7xl mx-auto scroll-fade"
+      className={`px-gutter-lg lg:px-gutter-xl pb-section-md max-w-7xl mx-auto ${
+        fadeOnScroll ? 'scroll-fade' : ''
+      }`}
     >
       <div className="bg-primary text-on-primary rounded-2xl p-8 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-8 flex flex-col gap-gutter-md">

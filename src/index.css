@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-padding-block-start: 6rem;
+}
+
 :root {
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -191,29 +195,40 @@ a {
 }
 
 /* Native modal dialog top-layer rules & scroll containment */
-dialog.visit-dialog {
+dialog.visit-dialog,
+dialog.gallery-dialog {
   margin: auto;
   padding: 0;
   border: 0;
   background: transparent;
-  max-width: min(32rem, calc(100vw - 2rem));
   width: 100%;
   overflow: visible;
 }
 
-dialog.visit-dialog:modal {
+dialog.visit-dialog {
+  max-width: min(32rem, calc(100vw - 2rem));
+}
+
+dialog.gallery-dialog {
+  max-width: min(64rem, calc(100vw - 2rem));
+}
+
+dialog.visit-dialog:modal,
+dialog.gallery-dialog:modal {
   overscroll-behavior: contain;
 }
 
-dialog.visit-dialog::backdrop {
-  background-color: rgba(24, 26, 25, 0.42);
-  backdrop-filter: blur(4px);
+dialog.visit-dialog::backdrop,
+dialog.gallery-dialog::backdrop {
+  background-color: rgba(24, 26, 25, 0.56);
+  backdrop-filter: blur(5px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog.visit-dialog[open] {
+  dialog.visit-dialog[open],
+  dialog.gallery-dialog[open] {
     animation: dialogReveal 240ms var(--ease-out-strong) both;
   }
 }
@@ -226,5 +241,31 @@ dialog.visit-dialog::backdrop {
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+/* Current-page indicator (WCAG 1.4.1 non-color underline without layout shift) */
+.nav-link-item {
+  position: relative;
+}
+
+.nav-link-item[aria-current='page'] {
+  color: #133A2E;
+}
+
+.nav-link-item[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -6px;
+  border-block-end: 2px solid #133A2E;
+}
+
+/* View Transitions reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

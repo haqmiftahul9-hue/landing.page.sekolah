@@ -10,15 +10,56 @@ import { SchoolLifeBento } from './components/SchoolLifeBento';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ValueMarquee } from './components/ValueMarquee';
 import { VisitModal } from './components/VisitModal';
+import {
+  FALLBACK_GALLERY_ITEMS,
+  FALLBACK_NEWS_POSTS,
+  type GalleryItem,
+  type NewsArticle,
+} from './data/contentData';
 import type { EducationUnit } from './data/schoolData';
+import { useSpaRouter } from './lib/router';
+import { fetchGalleryItems, fetchNewsPosts, isSupabaseConfigured } from './lib/supabase';
+import { GalleryPage } from './pages/GalleryPage';
+import { NewsDetailPage } from './pages/NewsDetailPage';
+import { NewsPage } from './pages/NewsPage';
 
 export function App() {
+  const { route, navigate } = useSpaRouter();
   const [activeUnitId, setActiveUnitId] = useState<EducationUnit['id']>('paud');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
 
-  /* Scroll-fade observer for sections below the fold */
+  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>(FALLBACK_NEWS_POSTS);
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(FALLBACK_GALLERY_ITEMS);
+
+  /* Hybrid Supabase sync: hydrates silently in background when .env is configured */
   useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+
+    const controller = new AbortController();
+    let mounted = true;
+
+    const loadRemoteContent = async () => {
+      const [newsRes, galleryRes] = await Promise.all([
+        fetchNewsPosts(controller.signal),
+        fetchGalleryItems(controller.signal),
+      ]);
+      if (!mounted) return;
+      setNewsArticles(newsRes.items);
+      setGalleryItems(galleryRes.items);
+    };
+
+    loadRemoteContent();
+    return () => {
+      mounted = false;
+      controller.abort();
+    };
+  }, []);
+
+  /* Scroll-fade observer for sections on the Home landing page */
+  useEffect(() => {
+    if (route.page !== 'home') return;
+
     const els = document.querySelectorAll('.scroll-fade');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       els.forEach((el) => el.classList.add('is-visible'));
@@ -39,7 +80,7 @@ export function App() {
 
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [route.page]);
 
   return (
     <div className="min-h-screen bg-surface text-on-surface flex flex-col">
@@ -48,6 +89,8 @@ export function App() {
       </a>
 
       <Navbar
+        currentRoute={route}
+        onNavigate={navigate}
         mobileMenuOpen={mobileMenuOpen}
         onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
         onCloseMobileMenu={() => setMobileMenuOpen(false)}
@@ -55,20 +98,48 @@ export function App() {
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        <HeroSection onOpenVisitModal={() => setVisitModalOpen(true)} />
-        <ValueMarquee />
-        <PhilosophySection />
-        <EducationUnitsSection
-          activeUnitId={activeUnitId}
-          onSelectUnit={setActiveUnitId}
-        />
-        <SchoolLifeBento />
-        <PpdbStepperSection onOpenVisitModal={() => setVisitModalOpen(true)} />
-        <TestimonialsSection />
-        <CampusVisitBanner onOpenVisitModal={() => setVisitModalOpen(true)} />
+        {route.page === 'home' && (
+          <>
+            <HeroSection onOpenVisitModal={() => setVisitModalOpen(true)} />
+            <ValueMarquee />
+            <PhilosophySection />
+            <EducationUnitsSection
+              activeUnitId={activeUnitId}
+              onSelectUnit={setActiveUnitId}
+            />
+            <SchoolLifeBento />
+            <PpdbStepperSection onOpenVisitModal={() => setVisitModalOpen(true)} />
+            <TestimonialsSection />
+            <CampusVisitBanner onOpenVisitModal={() => setVisitModalOpen(true)} />
+          </>
+        )}
+
+        {route.page === 'news' && (
+          <NewsPage
+            articles={newsArticles}
+            onNavigate={navigate}
+            onOpenVisitModal={() => setVisitModalOpen(true)}
+          />
+        )}
+
+        {route.page === 'news-detail' && (
+          <NewsDetailPage
+            slug={route.slug}
+            articles={newsArticles}
+            onNavigate={navigate}
+            onOpenVisitModal={() => setVisitModalOpen(true)}
+          />
+        )}
+
+        {route.page === 'gallery' && (
+          <GalleryPage
+            items={galleryItems}
+            onOpenVisitModal={() => setVisitModalOpen(true)}
+          />
+        )}
       </main>
 
-      <Footer />
+      <Footer onNavigate={navigate} />
 
       <VisitModal open={visitModalOpen} onClose={() => setVisitModalOpen(false)} />
     </div>

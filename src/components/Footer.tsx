@@ -1,11 +1,23 @@
+import type { MouseEvent } from 'react';
 import { BrandLogo } from './BrandLogo';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (to: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      onNavigate(href);
+    }
+  };
+
   return (
     <footer className="border-t border-on-surface/10 bg-surface-stone px-gutter-lg lg:px-gutter-xl py-section-sm">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
         <div className="md:col-span-5 flex flex-col gap-4 items-start">
-          <BrandLogo size="footer" />
+          <BrandLogo size="footer" onNavigate={onNavigate} />
           <p className="font-body text-body-sm text-on-surface-muted max-w-sm text-pretty">
             Yayasan Aksara Hikmah Indonesia merawat pendidikan Islam modern yang berakar pada adab,
             kedalaman literasi, dan kepedulian terhadap sesama.
@@ -17,25 +29,36 @@ export function Footer() {
             Tautan Cepat
           </span>
           <a
-            href="#filosofi"
+            href="/#filosofi"
+            onClick={(e) => handleLinkClick(e, '/#filosofi')}
             className="font-body text-body-sm text-on-surface-muted hover:text-primary py-0.5"
           >
             Filosofi Pendidikan
           </a>
           <a
-            href="#jenjang"
+            href="/#jenjang"
+            onClick={(e) => handleLinkClick(e, '/#jenjang')}
             className="font-body text-body-sm text-on-surface-muted hover:text-primary py-0.5"
           >
             Jenjang PAUD – SMA
           </a>
           <a
-            href="#keunggulan"
+            href="/berita"
+            onClick={(e) => handleLinkClick(e, '/berita')}
             className="font-body text-body-sm text-on-surface-muted hover:text-primary py-0.5"
           >
-            Kurikulum &amp; Kehidupan Kampus
+            Warta &amp; Artikel
           </a>
           <a
-            href="#ppdb"
+            href="/galeri"
+            onClick={(e) => handleLinkClick(e, '/galeri')}
+            className="font-body text-body-sm text-on-surface-muted hover:text-primary py-0.5"
+          >
+            Galeri Kampus
+          </a>
+          <a
+            href="/#ppdb"
+            onClick={(e) => handleLinkClick(e, '/#ppdb')}
             className="font-body text-body-sm text-on-surface-muted hover:text-primary py-0.5"
           >
             Informasi PPDB 2026/2027
