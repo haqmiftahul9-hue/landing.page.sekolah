@@ -4,8 +4,8 @@ export function Footer() {
   return (
     <footer className="border-t border-on-surface/10 bg-surface-stone px-gutter-lg lg:px-gutter-xl py-section-sm">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
-        <div className="md:col-span-5 flex flex-col gap-4">
-          <BrandLogo />
+        <div className="md:col-span-5 flex flex-col gap-4 items-start">
+          <BrandLogo size="footer" />
           <p className="font-body text-body-sm text-on-surface-muted max-w-sm text-pretty">
             Yayasan Aksara Hikmah Indonesia merawat pendidikan Islam modern yang berakar pada adab,
             kedalaman literasi, dan kepedulian terhadap sesama.
