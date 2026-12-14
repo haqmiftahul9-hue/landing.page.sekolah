@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-14T06:40:39.522Z",
+        "reason": "Pinned by user's design.html comp (faithful reproduction requested)"
+      }
+    ]
+  }
+}

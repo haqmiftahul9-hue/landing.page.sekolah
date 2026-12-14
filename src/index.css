@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+
+/* Browser surfaces themed to the Aksara Hikmah palette */
+::selection {
+  background-color: #133A2E;
+  color: #F9F8F4;
+}
+
+* {
+  scrollbar-color: #C68B3C #F0EFE9;
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: #F9F8F4;
+  color: #181A19;
+  caret-color: #133A2E;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 2px solid #133A2E;
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  background-color: #133A2E;
+  color: #F9F8F4;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms var(--ease-out-strong);
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+/* Masked line-by-line hero reveal */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.reveal-line {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-line {
+    animation: lineReveal 0.55s var(--ease-editorial) both;
+  }
+  .reveal-delay-1 { animation-delay: 0.02s; }
+  .reveal-delay-2 { animation-delay: 0.08s; }
+  .reveal-delay-3 { animation-delay: 0.14s; }
+  .reveal-delay-4 { animation-delay: 0.2s; }
+}
+
+@keyframes lineReveal {
+  from {
+    transform: translateY(28%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Slow ambient pan for hero frame */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pan {
+    animation: subtlePan 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes subtlePan {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.04) translateY(-8px); }
+}
+
+/* Infinite kinetic marquee with accessible pause support */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marqueeScroll 34s linear infinite;
+  }
+
+  .marquee-track[data-paused='true'] {
+    animation-play-state: paused;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Scroll reveal utility */
+.scroll-fade {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-fade {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
+  }
+
+  .scroll-fade.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cross-fade for unit switcher & testimonial switch */
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-animate {
+    animation: panelFade 0.45s var(--ease-editorial) forwards;
+  }
+}
+
+/* Pointer-fine hover gating for interactive cards & photos */
+@media (hover: hover) and (pointer: fine) {
+  .card-hover-lift {
+    transition: transform 400ms var(--ease-editorial), border-color 200ms var(--ease-editorial);
+  }
+  .card-hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  .card-hover-lift:hover .card-hover-photo {
+    transform: scale(1.05);
+  }
+  .card-hover-lift:hover .card-hover-arrow {
+    transform: rotate(45deg);
+  }
+}
+
+.card-hover-photo {
+  transition: transform 600ms var(--ease-editorial);
+}
+
+.card-hover-arrow {
+  transition: transform 200ms var(--ease-editorial);
+}
+
+/* Native modal dialog top-layer rules & scroll containment */
+dialog.visit-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(32rem, calc(100vw - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+
+dialog.visit-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.visit-dialog::backdrop {
+  background-color: rgba(24, 26, 25, 0.42);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.visit-dialog[open] {
+    animation: dialogReveal 240ms var(--ease-out-strong) both;
+  }
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

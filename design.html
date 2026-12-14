@@ -1,0 +1,1335 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yayasan Aksara Hikmah Indonesia — Pendidikan Modern Berakar pada Adab &amp; Hikmah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#133A2E',
+        'on-primary': '#F9F8F4',
+        'primary-container': '#E6EDE9',
+        'on-primary-container': '#133A2E',
+        'primary-hover': '#0F372B',
+        'primary-soft': '#284E41',
+        'accent': '#C68B3C',
+        'on-accent': '#181A19',
+        'accent-container': '#FFEEDE',
+        'on-accent-container': '#472A00',
+        'surface': '#F9F8F4',
+        'on-surface': '#181A19',
+        'surface-stone': '#F0EFE9',
+        'on-surface-stone': '#181A19',
+        'surface-sage': '#E6EDE9',
+        'on-surface-sage': '#133A2E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#181A19',
+        'on-surface-muted': '#4A4F4D',
+        'outline': '#D5D4CE',
+        'outline-strong': '#717975',
+        'emerald-tint': '#C2ECDA',
+        'ochre-tint': '#FFDDB7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-pad': '32px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'quote': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'quote-serif': ['30px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'card-lift': '400ms',
+        'image-scale': '600ms',
+        'hero-reveal': '750ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'image-scale': '0ms',
+        'hero-reveal': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-scale': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+
+    :root {
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: #F9F8F4;
+      color: #181A19;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Masked line-by-line hero reveal */
+    .reveal-mask {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
+    }
+
+    .reveal-line {
+      display: block;
+      animation: lineReveal 0.55s var(--ease-editorial) both;
+    }
+
+    .reveal-delay-1 { animation-delay: 0.02s; }
+    .reveal-delay-2 { animation-delay: 0.08s; }
+    .reveal-delay-3 { animation-delay: 0.14s; }
+    .reveal-delay-4 { animation-delay: 0.2s; }
+
+    @keyframes lineReveal {
+      from {
+        transform: translateY(28%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Slow ambient pan for hero frame */
+    .hero-pan {
+      animation: subtlePan 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes subtlePan {
+      from { transform: scale(1) translateY(0); }
+      to { transform: scale(1.04) translateY(-8px); }
+    }
+
+    /* Infinite kinetic marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Scroll reveal utility */
+    .scroll-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+    }
+
+    .scroll-fade.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cross-fade for unit switcher */
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-animate {
+      animation: panelFade 0.45s var(--ease-editorial) forwards;
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-line,
+      .hero-pan,
+      .marquee-track,
+      .panel-animate,
+      .scroll-fade {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div id="root" class="min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
+
+  <script type="text/babel" data-stitch-original-script="2c67c2970761d0f3===../../images/unit_paud.jpg|||de7c9482fe46f940===../../images/unit_sd.jpg|||5fc288bd6dc3e1b1===../../images/unit_smp.jpg|||a4d477e76547386a===../../images/unit_sma.jpg|||d1a067ae7b2556ff===../../images/hero_campus.jpg|||b02db73d5a247d44===../../images/philosophy_study.jpg|||6cf1bfd5742df952===../../images/bento_tahfidz.jpg|||48b087b16b70d418===../../images/bento_science.jpg|||16f9f2f61df0e8c1===../../images/bento_campus.jpg">
+    const { useState, useEffect, useRef } = React;
+
+    /* Helper to render Lucide icons cleanly inside React */
+    function LucideIcon({ name, className = "w-4 h-4" }) {
+      const ref = useRef(null);
+      useEffect(() => {
+        if (ref.current && window.lucide) {
+          ref.current.innerHTML = `<i data-lucide="${name}" class="${className}"></i>`;
+          window.lucide.createIcons({ root: ref.current });
+        }
+      }, [name, className]);
+      return <span ref={ref} className="inline-flex items-center justify-center shrink-0" aria-hidden="true" />;
+    }
+
+    /* Magnetic CTA button hook & component */
+    function MagneticButton({ children, className = "", onClick, href, ...props }) {
+      const btnRef = useRef(null);
+      const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+      const handleMouseMove = (e) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = btnRef.current.getBoundingClientRect();
+        const relX = e.clientX - rect.left - rect.width / 2;
+        const relY = e.clientY - rect.top - rect.height / 2;
+        setOffset({ x: relX * 0.16, y: relY * 0.16 });
+      };
+
+      const handleMouseLeave = () => {
+        setOffset({ x: 0, y: 0 });
+      };
+
+      const style = {
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        transition: offset.x === 0 ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 0.12s ease-out',
+      };
+
+      if (href) {
+        return (
+          <a
+            ref={btnRef}
+            href={href}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={style}
+            className={className}
+            {...props}
+          >
+            {children}
+          </a>
+        );
+      }
+
+      return (
+        <button
+          ref={btnRef}
+          type="button"
+          onClick={onClick}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={style}
+          className={className}
+          {...props}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    /* Animated Counter Component */
+    function AnimatedCounter({ target, suffix = "", prefix = "" }) {
+      const [count, setCount] = useState(0);
+      const ref = useRef(null);
+      const started = useRef(false);
+
+      useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setCount(target);
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting && !started.current) {
+              started.current = true;
+              const duration = 1200;
+              const startTime = performance.now();
+              const step = (now) => {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                setCount(Math.round(eased * target));
+                if (progress < 1) requestAnimationFrame(step);
+              };
+              requestAnimationFrame(step);
+            }
+          },
+          { threshold: 0.35 }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+      }, [target]);
+
+      return (
+        <span ref={ref} className="tabular-nums">
+          {prefix}{count}{suffix}
+        </span>
+      );
+    }
+
+    /* Custom Geometric Star for Marquee */
+    function GeometricStar() {
+      return (
+        <svg className="w-3.5 h-3.5 text-accent shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+        </svg>
+      );
+    }
+
+    /* Brand Logo Mark */
+    function BrandLogo({ inverted = false }) {
+      return (
+        <a href="#beranda" className="inline-flex items-center gap-3 group focus-visible:outline-none">
+          <span className={`inline-flex items-center justify-center w-10 h-10 rounded-full border ${inverted ? 'bg-on-primary text-primary border-on-primary/20' : 'bg-primary text-on-primary border-primary'}`}>
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M12 3L19 9.5L12 21L5 9.5L12 3Z" />
+              <path d="M12 3V21" />
+              <circle cx="12" cy="9.5" r="2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span className="flex flex-col">
+            <span className={`font-headline text-title-md tracking-tight ${inverted ? 'text-on-primary' : 'text-on-surface'}`}>
+              Aksara Hikmah
+            </span>
+            <span className={`font-label text-label-sm uppercase tracking-widest ${inverted ? 'text-on-primary/70' : 'text-on-surface-muted'}`}>
+              Yayasan Pendidikan
+            </span>
+          </span>
+        </a>
+      );
+    }
+
+    /* Data: Education Units */
+    const EDUCATION_UNITS = [
+      {
+        id: 'paud',
+        label: 'TK / PAUD',
+        age: 'Usia 4–6 Tahun',
+        title: 'Menumbuhkan Rasa Takjub & Adab Lembut',
+        description:
+          'Fase awal kanak-kanak dirawat melalui eksplorasi alam, literasi cerita, dan pembiasaan adab keseharian tanpa tekanan akademik yang terburu-buru.',
+        ratio: '1 : 6',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCOmDDxV4whOSTSJlvZx4TOl8PrpasPsaEpSguGEiGI95Iw6hbQrNqSjPdGj6H5xah4u8bHoGSmumxWvaO-BKt8nca6oRl-g923vVXhCKBBQ_tnDZWBJGu1H6VHGVfsxeAqwITWYLl_9DcCbZig5hbBdhdxOi5ODuSokBfG0ZcFyk6ZFz-Zj0xpVIS4B66r1UQ8EoHxB4BeTko2iUErVXj4EjQvLBrC_5HFvR5SZNL690s',
+        imageAlt: 'Anak-anak PAUD Aksara Hikmah belajar dengan media kayu dan tanaman alami',
+        habits: [
+          'Tadabbur alam pagi di kebun sekolah',
+          'Lingkaran cerita & pengenalan huruf hijaiyah serta aksara',
+          'Kemandirian merawat diri dan berbagi dengan teman',
+        ],
+      },
+      {
+        id: 'sd',
+        label: 'SD',
+        age: 'Usia 7–12 Tahun',
+        title: 'Fondasi Literasi, Numerasi & Kemandirian',
+        description:
+          'Siswa membangun kecintaan membaca, kemampuan menulis gagasan secara jernih, dan pemahaman sains terapan yang terhubung dengan nilai-nilai Al-Qur’an.',
+        ratio: '1 : 10',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBerBcb4SoKXF09YYzL3RJpa1NETEZJs9z8DV_YfuswZDOFU5qhMsijpEWZ8Lc6nnJtzqSO7KOhDXDZ7kPCVvkv6HbdhuvAvgxhShEOWdA60gurMlLfe337p5GtJExgrp5CIwlL2Badi6j4FvEjqKzdn2dJpUCtcz6-SdYgoowyiwYp7Wa5s_XuVATKm7ihTNNpSZ6_vj0a0cWtRVD7FZCfhu_7oyZf_OeIZDJ6R4BvuA',
+        imageAlt: 'Siswa SD membaca buku dan menulis jurnal di ruang kelas bernuansa kayu',
+        habits: [
+          'Pojok baca harian & jurnal refleksi berbahasa Indonesia',
+          'Tahfidz bertahap dengan pendekatan makna kontekstual',
+          'Proyek sains lingkungan dan kebun pangan sekolah',
+        ],
+      },
+      {
+        id: 'smp',
+        label: 'SMP',
+        age: 'Usia 13–15 Tahun',
+        title: 'Nalar Kritis, Riset & Kepemimpinan Diri',
+        description:
+          'Masa transisi menuju kedewasaan intelektual. Siswa dilatih menyusun argumen berbasis riset, berdiskusi lintas perspektif, dan bertanggung jawab atas amanah sosial.',
+        ratio: '1 : 12',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrB-Yf2xDsMydW6wgsfHPDtJB20ZdI9l5AzXdXNRDT5HZmzox78jKPbTHkkIuLZqMR-el61RTUdwWCQe65M8qR-Q_1apLx-IU5ZZZduLoHmc-dqfzg4SL9PaHvBqH4B9IDPGpOxLDlFrClfVnYmqPYbd3UTW5oBvoINJBF1PO0DWhPHSXp-zcLbZpwu5X7xmFJw4VhmsnrhNDLLgbdIRmDuPGwikEnTvb0dbcXvfalqDL-I',
+        imageAlt: 'Siswa SMP berkolaborasi pada proyek riset sains dan literasi',
+        habits: [
+          'Kajian karya tulis ilmiah & seminar mini bulanan',
+          'Program kepemimpinan komunitas dan bakti masyarakat',
+          'Penguatan bahasa Arab dan Inggris aktif dalam diskusi',
+        ],
+      },
+      {
+        id: 'sma',
+        label: 'SMA / Boarding',
+        age: 'Usia 16–18 Tahun',
+        title: 'Kedalaman Hikmah & Kesiapan Peradaban',
+        description:
+          'Lingkungan asrama yang hangat membentuk kemandirian hidup, kedalaman spiritual, serta persiapan matang menuju perguruan tinggi unggulan dalam dan luar negeri.',
+        ratio: '1 : 10',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrA68pqrRQsNM4zJvj-NNir0F1LgBsxYq0tvuEDRekhakBusBGB-Xj5ZX8bfdzuGxgkusXKk1qkuVGdfwTvQ5VqV8x6hMr6rE5XwKr7Iyq9-nvjBVTSZx9eaVMPa3lhlVJhtoTUMgplZ4sW12wrsMoyS1bZEWPnXF4K5PY5mD1rdW6N_vsdCoVUB1a_VrSE96ijugKgHn8HoyY4GzvVZzBAbhsn4Cc5MTqa6SYb3zB8lWkk',
+        imageAlt: 'Siswa SMA Boarding berdiskusi dalam seminar di paviliun terbuka',
+        habits: [
+          'Halaqah pemikiran Islam kontemporer & etika sains',
+          'Mentoring riset minat khusus dan portofolio universitas',
+          'Tata kelola kehidupan asrama berbasis musyawarah & adab',
+        ],
+      },
+    ];
+
+    /* Data: PPDB Steps */
+    const PPDB_STEPS = [
+      {
+        step: '01',
+        title: 'Observasi & Tur Kampus',
+        window: 'Oktober – Januari',
+        summary: 'Mengenal ruang belajar, budaya adab, dan berdialog langsung dengan pimpinan unit.',
+        detail:
+          'Kami mengundang Ayah dan Bunda hadir langsung di kampus untuk merasakan ritme harian sekolah, melihat proses belajar di kelas, serta berdiskusi mengenai keselarasan visi pengasuhan keluarga dan sekolah.',
+        deliverable: 'Kunjungan privat berdurasi 90 menit setiap Selasa & Sabtu pagi.',
+      },
+      {
+        step: '02',
+        title: 'Pendaftaran Daring',
+        window: 'November – Februari',
+        summary: 'Pengisian profil ananda, riwayat tumbuh kembang, dan esai singkat orang tua.',
+        detail:
+          'Formulir pendaftaran dirancang tidak hanya mencatat data administratif, melainkan juga memahami minat, kebiasaan belajar, serta harapan orang tua terhadap perjalanan pendidikan ananda.',
+        deliverable: 'Unggah akta kelahiran, kartu keluarga, dan rapor 2 semester terakhir.',
+      },
+      {
+        step: '03',
+        title: 'Asesmen Kesiapan Belajar',
+        window: 'Januari – Maret',
+        summary: 'Sesi interaksi hangat bagi ananda dan wawancara kemitraan bersama orang tua.',
+        detail:
+          'Bukan ujian hafalan kaku. Ananda mengikuti aktivitas kelompok, observasi literasi-numerasi sesuai usia, sementara orang tua berdialog dengan tim pendidik mengenai kesiapan pendampingan bersama.',
+        deliverable: 'Dilaksanakan secara tatap muka di kampus dalam suasana yang tenang.',
+      },
+      {
+        step: '04',
+        title: 'Pengumuman & Daftar Ulang',
+        window: 'Maret – April',
+        summary: 'Penerimaan resmi, pertemuan awal wali murid, dan penyiapan transisi ananda.',
+        detail:
+          'Hasil asesmen disampaikan secara personal disertai catatan kekuatan serta area pendampingan ananda. Setelah daftar ulang, keluarga tergabung dalam program orientasi sebelum tahun ajaran dimulai.',
+        deliverable: 'Surat keputusan penerimaan & jadwal orientasi keluarga baru.',
+      },
+    ];
+
+    /* Data: Testimonials */
+    const TESTIMONIALS = [
+      {
+        quote:
+          'Yang paling kami syukuri bukanlah sekadar nilai rapor, melainkan bagaimana anak kami pulang dengan rasa ingin tahu yang hidup, tutur kata yang santun, dan ketenangan saat menghadapi masalah.',
+        author: 'dr. Ratna Kusumawardhani',
+        role: 'Orang Tua Siswa SD & SMP — Bergabung sejak 2021',
+      },
+      {
+        quote:
+          'Di asrama Aksara Hikmah, kami tidak diajari menghafal untuk sekadar lulus ujian. Para guru mengajak kami membaca buku-buku besar, merenungi ayat alam, dan mempertanyakan bagaimana ilmu bisa bermanfaat bagi sekitar.',
+        author: 'Muhammad Farhan Al-Farisi',
+        role: 'Alumni SMA Boarding 2024 — Mahasiswa Teknik Lingkungan ITB',
+      },
+      {
+        quote:
+          'Suasana kampusnya yang tenang dan terbuka membuat anak saya yang awalnya pemalu perlahan berani menyuarakan pendapatnya di forum diskusi, dengan adab mendengarkan yang sangat baik.',
+        author: 'Hendra Wijaya, M.Sc.',
+        role: 'Orang Tua Siswa SMA Boarding — Bandung',
+      },
+    ];
+
+    function App() {
+      const [activeUnitId, setActiveUnitId] = useState('paud');
+      const [activeStepIdx, setActiveStepIdx] = useState(0);
+      const [testimonialIdx, setTestimonialIdx] = useState(0);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [visitModalOpen, setVisitModalOpen] = useState(false);
+      const [visitSubmitted, setVisitSubmitted] = useState(false);
+
+      const ppdbSectionRef = useRef(null);
+      const [ppdbProgress, setPpdbProgress] = useState(25);
+
+      const activeUnit = EDUCATION_UNITS.find((u) => u.id === activeUnitId) || EDUCATION_UNITS[0];
+      const activeStep = PPDB_STEPS[activeStepIdx];
+
+      /* Scroll-fade observer for sections */
+      useEffect(() => {
+        const els = document.querySelectorAll('.scroll-fade');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+      }, []);
+
+      /* Scroll-linked progress line in PPDB section */
+      useEffect(() => {
+        const handleScroll = () => {
+          if (!ppdbSectionRef.current) return;
+          const rect = ppdbSectionRef.current.getBoundingClientRect();
+          const winH = window.innerHeight;
+          const raw = (winH * 0.65 - rect.top) / rect.height;
+          const clamped = Math.max(0.15, Math.min(1, raw));
+          setPpdbProgress(Math.round(clamped * 100));
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const handleNextTestimonial = () => {
+        setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+      };
+
+      const handlePrevTestimonial = () => {
+        setTestimonialIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+      };
+
+      return (
+        <div className="min-h-screen bg-surface text-on-surface flex flex-col">
+          {/* 1. FLOATING GLASSMORPHIC NAVBAR */}
+          <header className="sticky top-0 z-40 px-gutter-md lg:px-gutter-xl pt-gutter-md">
+            <nav
+              aria-label="Navigasi Utama"
+              className="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md px-gutter-lg py-3 rounded-full bg-surface/85 backdrop-blur-md border border-on-surface/10"
+            >
+              <BrandLogo />
+
+              <div className="hidden lg:flex items-center gap-gutter-xl">
+                <a href="#filosofi" className="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+                  Tentang Kami
+                </a>
+                <a href="#jenjang" className="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+                  Jenjang Pendidikan
+                </a>
+                <a href="#keunggulan" className="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+                  Kurikulum &amp; Adab
+                </a>
+                <a href="#suara" className="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+                  Berita
+                </a>
+                <a href="#ppdb" className="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+                  PPDB
+                </a>
+              </div>
+
+              <div className="flex items-center gap-gutter-sm">
+                <MagneticButton
+                  onClick={() => setVisitModalOpen(true)}
+                  data-component-id="button-primary"
+                  data-component-type="button"
+                  data-component-variant="primary"
+                  className="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  <span data-design-text-token="label-lg">Daftar Sekarang</span>
+                  <LucideIcon name="arrow-up-right" className="w-4 h-4" />
+                </MagneticButton>
+
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+                  aria-expanded={mobileMenuOpen}
+                  className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-stone border border-on-surface/10 text-on-surface"
+                >
+                  <LucideIcon name={mobileMenuOpen ? "x" : "menu"} className="w-5 h-5" />
+                </button>
+              </div>
+            </nav>
+
+            {/* Mobile Dropdown Menu */}
+            {mobileMenuOpen && (
+              <div className="lg:hidden max-w-7xl mx-auto mt-2 p-gutter-lg rounded-xl bg-surface-card border border-on-surface/10 flex flex-col gap-gutter-md">
+                <a href="#filosofi" onClick={() => setMobileMenuOpen(false)} className="font-label text-label-lg text-on-surface py-1">Tentang Kami</a>
+                <a href="#jenjang" onClick={() => setMobileMenuOpen(false)} className="font-label text-label-lg text-on-surface py-1">Jenjang Pendidikan</a>
+                <a href="#keunggulan" onClick={() => setMobileMenuOpen(false)} className="font-label text-label-lg text-on-surface py-1">Kurikulum &amp; Adab</a>
+                <a href="#suara" onClick={() => setMobileMenuOpen(false)} className="font-label text-label-lg text-on-surface py-1">Berita</a>
+                <a href="#ppdb" onClick={() => setMobileMenuOpen(false)} className="font-label text-label-lg text-on-surface py-1">PPDB</a>
+                <button
+                  type="button"
+                  onClick={() => { setMobileMenuOpen(false); setVisitModalOpen(true); }}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg mt-2"
+                >
+                  <span>Daftar Sekarang</span>
+                </button>
+              </div>
+            )}
+          </header>
+
+          <main className="flex-1">
+            {/* 2. EDITORIAL HERO SECTION */}
+            <section id="beranda" className="px-gutter-lg lg:px-gutter-xl pt-8 pb-10 lg:pt-10 lg:pb-14 max-w-7xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-10 items-center">
+                {/* Left Column */}
+                <div className="lg:col-span-6 flex flex-col gap-gutter-md lg:gap-6">
+                  <div className="reveal-mask">
+                    <div className="reveal-line reveal-delay-1">
+                      <span
+                        data-component-id="badge-status"
+                        data-component-type="badge"
+                        data-component-variant="status"
+                        role="status"
+                        className="inline-flex items-center gap-2.5 rounded-full bg-accent-container text-on-accent-container border border-accent/30 px-4 py-1.5 font-label text-label-md"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md">Penerimaan Peserta Didik Baru (PPDB) 2026/2027 Dibuka</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                    <span className="reveal-mask">
+                      <span className="reveal-line reveal-delay-2">
+                        Menumbuhkan <em className="font-display italic font-normal text-primary text-display-xl-mobile lg:text-display-xl">Aksara,</em>
+                      </span>
+                    </span>
+                    <span className="reveal-mask">
+                      <span className="reveal-line reveal-delay-3">
+                        Merawat <em className="font-display italic font-normal text-primary text-display-xl-mobile lg:text-display-xl">Hikmah,</em>
+                      </span>
+                    </span>
+                    <span className="reveal-mask">
+                      <span className="reveal-line reveal-delay-4">
+                        Membangun Peradaban.
+                      </span>
+                    </span>
+                  </h1>
+
+                  <p className="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+                    Lembaga pendidikan Islam modern yang memadukan ketenangan adab, kekuatan literasi dan riset ilmiah, serta kepekaan sosial agar setiap anak tumbuh utuh sebagai pembelajar sepanjang hayat.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-gutter-md pt-1">
+                    <MagneticButton
+                      href="#jenjang"
+                      data-component-id="button-primary"
+                      data-component-type="button"
+                      data-component-variant="primary"
+                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary text-on-primary px-7 py-3.5 font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    >
+                      <span data-design-text-token="label-lg">Eksplorasi Jenjang</span>
+                      <LucideIcon name="arrow-right" className="w-4 h-4" />
+                    </MagneticButton>
+
+                    <button
+                      type="button"
+                      onClick={() => setVisitModalOpen(true)}
+                      data-component-id="button-with-icon"
+                      data-component-type="button"
+                      data-component-variant="with-icon"
+                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-surface-stone text-on-surface-stone border border-on-surface/10 px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    >
+                      <LucideIcon name="compass" className="w-4 h-4 text-primary" />
+                      <span data-design-text-token="label-lg">Tur Virtual Kampus</span>
+                    </button>
+                  </div>
+
+                  {/* Grounded Institutional Summary Strip */}
+                  <div className="mt-2 p-4 rounded-xl bg-surface-stone border border-on-surface/10 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md text-body-sm text-on-surface">
+                    <div className="flex items-center gap-2.5">
+                      <LucideIcon name="trees" className="w-4 h-4 text-primary" />
+                      <span>Kampus Hijau 4,2 Ha</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <LucideIcon name="book-open" className="w-4 h-4 text-primary" />
+                      <span>PAUD – SMA Boarding</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <LucideIcon name="award" className="w-4 h-4 text-primary" />
+                      <span>Akreditasi A Unggul</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Balanced Editorial Photo Frame */}
+                <div className="lg:col-span-6 relative">
+                  <div className="relative rounded-2xl overflow-hidden border border-on-surface/10 bg-surface-stone aspect-[4/3] lg:aspect-[5/4]">
+                    <img
+                      src="https://lh3.googleusercontent.com/aida/ALJJyrBq1vbnLn30eNkEp7lTq3Fj4Ap8YXgRNSQ5qZAq1-kwAZVFHCQsDnIbApDQKozIEmNjV1jpY1scWT6Tuhg-3iaWZ0zUfhvmvDNbB4dzRDp-Jp7ValuL4EcbElFaQXF_IzvAj7EFGJL-xNHcdGuAxDxLqv1NV0ts0KcH4FaD_vgpmKm6IC7Dk2Fs81z9iKrWjYrFT8CBiZhj0_wQO92XkcZObi543O3kxpItQbPhVMsy2sHQToQ"
+                      alt="Suasana pagi di halaman kampus Yayasan Aksara Hikmah Indonesia dengan arsitektur kayu jati dan pepohonan rindang"
+                      className="w-full h-full object-cover hero-pan"
+                    />
+                  </div>
+
+                  {/* Subtle Floating Campus Atmosphere Card */}
+                  <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:-left-6 sm:max-w-xs bg-surface-card/95 backdrop-blur-md border border-on-surface/10 rounded-xl p-5 flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container">Atmosfer Kampus</span>
+                      <LucideIcon name="sun" className="w-4 h-4 text-accent" />
+                    </div>
+                    <p className="font-quote italic text-title-lg text-on-surface leading-snug">
+                      &ldquo;Belajar dalam ketenangan alam, berdialog dengan adab, dan merawat rasa ingin tahu.&rdquo;
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 3. INFINITE KINETIC VALUE MARQUEE */}
+            <section aria-label="Pilar Nilai Yayasan" className="border-y border-on-surface/10 bg-surface-stone py-5 overflow-hidden">
+              <div className="marquee-track items-center gap-10">
+                {[0, 1].map((dup) => (
+                  <div key={dup} className="flex items-center gap-10 pr-10 shrink-0">
+                    <span className="font-label text-label-lg tracking-widest text-primary uppercase">Beradab</span>
+                    <GeometricStar />
+                    <span className="font-label text-label-lg tracking-widest text-on-surface uppercase">Literat</span>
+                    <GeometricStar />
+                    <span className="font-label text-label-lg tracking-widest text-primary uppercase">Berpikir Kritis</span>
+                    <GeometricStar />
+                    <span className="font-label text-label-lg tracking-widest text-on-surface uppercase">Berwawasan Global</span>
+                    <GeometricStar />
+                    <span className="font-label text-label-lg tracking-widest text-primary uppercase">Berakar Pada Hikmah</span>
+                    <GeometricStar />
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 4. FILOSOFI PENDIDIKAN & JEJAK DAMPAK */}
+            <section id="filosofi" className="px-gutter-lg lg:px-gutter-xl py-section-md lg:py-section-lg max-w-7xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-14 items-start scroll-fade">
+                <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
+                  <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container">Filosofi Pendidikan</span>
+                  <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                    Keseimbangan antara kedalaman <em className="font-display italic font-normal text-primary">hikmah</em>, ketajaman <em className="font-display italic font-normal text-primary">aksara</em>, dan keluhuran <em className="font-display italic font-normal text-primary">adab</em>.
+                  </h2>
+                  <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                    Kami percaya bahwa sekolah bukan sekadar tempat mengejar angka ujian. Di Aksara Hikmah, setiap pagi dimulai dengan ketenangan batin sebelum membuka buku. Anak-anak diajak membaca tanda-tanda kebesaran Allah baik melalui ayat-ayat Al-Qur’an maupun fenomena alam dan sains modern.
+                  </p>
+                  <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                    Dengan memadukan tradisi keilmuan Islam klasik dan pedagogi progresif kontemporer, lulusan kami diharapkan hadir dengan akal yang jernih, hati yang lembut, dan kontribusi nyata bagi masyarakat.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
+                  <div className="rounded-2xl overflow-hidden border border-on-surface/10 bg-surface-stone aspect-[4/3]">
+                    <img
+                      src="https://lh3.googleusercontent.com/aida/ALJJyrCB6hReRq9F131XRQt8UggwvTlu2_Csho7W--snGHzZl6g2kwzDKy1c9edmCGUxqRUhGQmy3O5V9TL1soPes3v3WkJOw7tnUeNQBQRyhAa7sKBwXDuDY15V08hzyWfPg9j5fEYktNN2rk7Quqd2uY2N9kAsZM-k11KPEoG-FoTNzYoXkMQz1v27soMYaLEgKsTI6Nebii-BXYFOiusaBFD2k20zlPmgOWaWQshdWgY_jlg7rVKtIT83eQ"
+                      alt="Guru dan siswa berdiskusi hangat di perpustakaan Aksara Hikmah yang diterangi cahaya matahari pagi"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Jejak & Dampak Animated Metrics */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+                    <div className="bg-surface-stone border border-on-surface/10 rounded-xl p-5 flex flex-col gap-1">
+                      <span className="font-headline text-headline-md text-primary">
+                        1 : <AnimatedCounter target={10} />
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface-muted">Rasio Pendampingan</span>
+                    </div>
+                    <div className="bg-surface-stone border border-on-surface/10 rounded-xl p-5 flex flex-col gap-1">
+                      <span className="font-headline text-headline-md text-primary">
+                        <AnimatedCounter target={18} suffix=" Th" />
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface-muted">Merawat Pendidikan</span>
+                    </div>
+                    <div className="bg-surface-stone border border-on-surface/10 rounded-xl p-5 flex flex-col gap-1">
+                      <span className="font-headline text-headline-md text-primary">
+                        <AnimatedCounter target={94} suffix="%" />
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface-muted">Studi Lanjut Unggulan</span>
+                    </div>
+                    <div className="bg-surface-sage border border-on-surface/10 rounded-xl p-5 flex flex-col gap-1">
+                      <span className="font-headline text-headline-md text-on-surface-sage">
+                        <AnimatedCounter target={100} suffix="%" />
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface-sage/80">Kurikulum Terpadu Adab</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 5. JENJANG PENDIDIKAN (INTERACTIVE SWITCHER) */}
+            <section id="jenjang" className="bg-surface-stone border-y border-on-surface/10 px-gutter-lg lg:px-gutter-xl py-section-md lg:py-section-lg">
+              <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl scroll-fade">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+                  <div className="flex flex-col gap-3 max-w-2xl">
+                    <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container">Jenjang Pendidikan</span>
+                    <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                      Perjalanan belajar yang bertumbuh selaras dengan usia fitrah anak.
+                    </h2>
+                  </div>
+
+                  {/* Interactive Tab Switcher */}
+                  <div
+                    role="tablist"
+                    aria-label="Pilih Jenjang Pendidikan"
+                    className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-surface border border-on-surface/10 w-fit"
+                  >
+                    {EDUCATION_UNITS.map((unit) => {
+                      const isActive = unit.id === activeUnitId;
+                      return (
+                        <button
+                          key={unit.id}
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-controls={`panel-${unit.id}`}
+                          onClick={() => setActiveUnitId(unit.id)}
+                          className={`rounded-full px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change ${
+                            isActive
+                              ? 'bg-primary text-on-primary'
+                              : 'text-on-surface-muted hover:text-on-surface'
+                          }`}
+                        >
+                          <span data-design-text-token="label-lg">{unit.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Active Unit Panel */}
+                <div
+                  key={activeUnit.id}
+                  id={`panel-${activeUnit.id}`}
+                  role="tabpanel"
+                  className="panel-animate bg-surface-card border border-on-surface/10 rounded-2xl p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+                >
+                  <div className="lg:col-span-6 overflow-hidden rounded-xl border border-on-surface/10 aspect-[4/3]">
+                    <img
+                      src={activeUnit.image}
+                      alt={activeUnit.imageAlt}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
+                    <div className="flex flex-wrap items-center gap-gutter-sm">
+                      <span className="inline-flex items-center rounded-full bg-surface-sage text-on-surface-sage px-4 py-1 font-label text-label-md">
+                        {activeUnit.age}
+                      </span>
+                      <span className="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-4 py-1 font-label text-label-md tabular-nums">
+                        Rasio Guru &amp; Siswa {activeUnit.ratio}
+                      </span>
+                    </div>
+
+                    <h3 className="font-headline text-headline-md text-on-surface text-balance">
+                      {activeUnit.title}
+                    </h3>
+
+                    <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                      {activeUnit.description}
+                    </p>
+
+                    <div className="border-t border-on-surface/10 pt-gutter-md flex flex-col gap-3">
+                      <span className="font-label text-label-sm uppercase tracking-widest text-on-surface-muted">
+                        Pembiasaan &amp; Fokus Program
+                      </span>
+                      <ul className="flex flex-col gap-2.5">
+                        {activeUnit.habits.map((habit, idx) => (
+                          <li key={idx} className="flex items-start gap-3 font-body text-body-md text-on-surface">
+                            <LucideIcon name="check" className="w-4 h-4 text-primary mt-1" />
+                            <span>{habit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 6. KEUNGGULAN & KEHIDUPAN SEKOLAH (ASYMMETRIC BENTO GRID) */}
+            <section id="keunggulan" className="px-gutter-lg lg:px-gutter-xl py-section-md lg:py-section-lg max-w-7xl mx-auto">
+              <div className="flex flex-col gap-gutter-xl scroll-fade">
+                <div className="flex flex-col gap-3 max-w-2xl">
+                  <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container">Kehidupan Sekolah</span>
+                  <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                    Ekosistem belajar yang memuliakan nalar, ruhani, dan ruang hidup bersama.
+                  </h2>
+                </div>
+
+                {/* 5-Column Asymmetric Bento Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+                  {/* Card 1: Large Vertical Left */}
+                  <a
+                    href="#ppdb"
+                    data-component-id="card-interactive"
+                    data-component-type="card"
+                    data-component-variant="interactive"
+                    className="lg:col-span-7 group bg-surface-card border border-on-surface/10 rounded-2xl p-6 lg:p-8 flex flex-col justify-between gap-gutter-lg transition-transform duration-card-lift ease-card-lift hover:-translate-y-1"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex flex-col gap-2 max-w-lg">
+                        <span className="font-label text-label-sm uppercase tracking-widest text-primary">Spiritualitas Membumi</span>
+                        <h3 className="font-headline text-headline-sm text-on-surface">Tahfidz &amp; Tadabbur Kontekstual</h3>
+                        <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                          Hafalan Al-Qur’an dijalani tanpa beban target mekanis, melainkan disertai pemahaman makna ayat dan penerapannya dalam akhlak sehari-hari.
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-stone text-on-surface transition-transform duration-state-change ease-state-change group-hover:rotate-45 shrink-0">
+                        <LucideIcon name="arrow-up-right" className="w-4 h-4" />
+                      </span>
+                    </div>
+                    <div className="overflow-hidden rounded-xl aspect-[16/9]">
+                      <img
+                        src="https://lh3.googleusercontent.com/aida/ALJJyrDtk0BqkgA545ThoJ2G2GZ3xQc4obsBJJgsEkap39Afc21oVVe7nlKm65RvGj_cYNRzDI__040TkK3oVjxkJlnC9Uo6CvFs2eC2u7WQJktY1qDQREwG1LGOjWljXt9DIaGJnKcmhAi1eJtLWsgIkFCFqqUzyyZQBaZRc4ByT6Otf5MQloretH6MaMUBtqu7jVaUwyp1pTwh-ZYAeYLab_O3mQvMxMq-HbawmdtRFJUua1tK_3Fvkg"
+                        alt="Ruang tahfidz berarsitektur kayu jati dengan pencahayaan pagi yang tenang"
+                        className="w-full h-full object-cover transition-transform duration-image-scale ease-image-scale group-hover:scale-105"
+                      />
+                    </div>
+                  </a>
+
+                  {/* Card 2: Right Top */}
+                  <a
+                    href="#ppdb"
+                    data-component-id="card-interactive"
+                    data-component-type="card"
+                    data-component-variant="interactive"
+                    className="lg:col-span-5 group bg-surface-sage border border-on-surface/10 rounded-2xl p-6 lg:p-8 flex flex-col justify-between gap-gutter-lg transition-transform duration-card-lift ease-card-lift hover:-translate-y-1"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex flex-col gap-2">
+                        <span className="font-label text-label-sm uppercase tracking-widest text-on-surface-sage">Ekspedisi Ilmiah</span>
+                        <h3 className="font-headline text-headline-sm text-on-surface-sage">Riset &amp; Literasi Sains</h3>
+                        <p className="font-body text-body-md text-on-surface-sage/85 text-pretty">
+                          Belajar langsung dari kebun botani, laboratorium terpadu, dan penulisan karya riset sejak dini.
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface transition-transform duration-state-change ease-state-change group-hover:rotate-45 shrink-0">
+                        <LucideIcon name="arrow-up-right" className="w-4 h-4" />
+                      </span>
+                    </div>
+                    <div className="overflow-hidden rounded-xl aspect-[4/3]">
+                      <img
+                        src="https://lh3.googleusercontent.com/aida/ALJJyrAFRJfwqT7vFZ06lgtkV_HLUDu8-XV-2PKezFGg3iByghjZC5J9qLYbchoc6MeDle73GRZLTEsg4Qw_w5j9tiQmQiZeLXrBSBPkdZrIPY7eiJHH_3SJqdTqPYboqKxJPfMt6k95GdSpFlhSZKeZQsiA6g92pxEgFpHFf3_AUWRiWxVFTZ0MoYFRTT3-GtNRlxp_sZ6P8W_u7QJ4xd1mDaVMYb2B2RFmKBOW-TJ3RMp8GMt-og7G3g"
+                        alt="Siswa melakukan pengamatan botani dan menulis laporan riset"
+                        className="w-full h-full object-cover transition-transform duration-image-scale ease-image-scale group-hover:scale-105"
+                      />
+                    </div>
+                  </a>
+
+                  {/* Card 3: Bottom Left (Text + Architectural Accent) */}
+                  <div className="lg:col-span-5 bg-surface-stone border border-on-surface/10 rounded-2xl p-6 lg:p-8 flex flex-col justify-between gap-gutter-lg">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary">
+                        <LucideIcon name="languages" className="w-5 h-5" />
+                      </span>
+                      <span className="font-label text-label-md text-on-surface-muted">Indonesia · Inggris · Arab</span>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-headline text-headline-sm text-on-surface">Komunikasi Dwibahasa &amp; Retorika</h3>
+                      <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                        Kemampuan menyimak, berdialog dengan santun, dan mempresentasikan gagasan secara jernih dalam bahasa Indonesia baku, Inggris, serta Arab.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Card 4: Bottom Right Wide */}
+                  <a
+                    href="#kunjungan"
+                    data-component-id="card-interactive"
+                    data-component-type="card"
+                    data-component-variant="interactive"
+                    className="lg:col-span-7 group bg-surface-card border border-on-surface/10 rounded-2xl p-6 lg:p-8 grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center transition-transform duration-card-lift ease-card-lift hover:-translate-y-1"
+                  >
+                    <div className="sm:col-span-6 flex flex-col gap-3">
+                      <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container">Ruang Tumbuh</span>
+                      <h3 className="font-headline text-headline-sm text-on-surface">Lingkungan Belajar Asri</h3>
+                      <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                        Arsitektur paviliun terbuka dengan sirkulasi udara alami, ruang baca tenang, dan lapangan hijau yang ramah bagi gerak anak.
+                      </p>
+                      <span className="inline-flex items-center gap-2 font-label text-label-lg text-primary pt-1">
+                        <span>Lihat Jadwal Kunjungan</span>
+                        <LucideIcon name="arrow-up-right" className="w-4 h-4 transition-transform duration-state-change group-hover:rotate-45" />
+                      </span>
+                    </div>
+                    <div className="sm:col-span-6 overflow-hidden rounded-xl aspect-[16/10] sm:aspect-[4/3]">
+                      <img
+                        src="https://lh3.googleusercontent.com/aida/ALJJyrAeZ4VkDRKFDl8bxZCAvTgk9xgosYwMFXZ63Z3T1lStJBw47sQRTNbWneuhyFAfHiRXaFufdrEK3yBWj2zoP-kaVzrgEPcgjfDRFHhT0SfrC5FbHfHVZFkKPpm5QPmHiE7AnUBHne-UJnAsZJvRUOU0btL4zWW6dHvCHFstMfSVuN0BnXF0WefTKSJFG93eu2OB2Tv5iExM3R2R0QnUpuaAXwiy-hWo0xxv0OMj7-57hESwKHgU"
+                        alt="Arsitektur kampus Yayasan Aksara Hikmah yang dikelilingi taman hijau"
+                        className="w-full h-full object-cover transition-transform duration-image-scale ease-image-scale group-hover:scale-105"
+                      />
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            {/* 7. ALUR PPDB INTERAKTIF (STEPPER WITH SCROLL PROGRESS LINE) */}
+            <section
+              id="ppdb"
+              ref={ppdbSectionRef}
+              className="bg-surface-stone border-y border-on-surface/10 px-gutter-lg lg:px-gutter-xl py-section-md lg:py-section-lg"
+            >
+              <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl scroll-fade">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+                  <div className="flex flex-col gap-3 max-w-2xl">
+                    <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container">Alur Pendaftaran 2026/2027</span>
+                    <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                      Empat langkah mengenal kami dan bergabung sebagai keluarga besar Aksara Hikmah.
+                    </h2>
+                  </div>
+                  <p className="font-body text-body-md text-on-surface-muted max-w-md">
+                    Klik setiap tahapan untuk melihat rincian berkas, rentang waktu, dan proses pendampingan penerimaan.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+                  {/* Left: Vertical Stepper with Scroll-Linked Progress Line */}
+                  <div className="lg:col-span-6 relative pl-8 flex flex-col gap-4">
+                    {/* Background Track Line */}
+                    <div className="absolute left-3 top-4 bottom-4 w-0.5 bg-on-surface/10 rounded-full" aria-hidden="true">
+                      <div
+                        className="w-full bg-primary rounded-full transition-all duration-state-change"
+                        style={{ height: `${ppdbProgress}%` }}
+                      />
+                    </div>
+
+                    {PPDB_STEPS.map((item, idx) => {
+                      const isSelected = idx === activeStepIdx;
+                      return (
+                        <button
+                          key={item.step}
+                          type="button"
+                          onClick={() => setActiveStepIdx(idx)}
+                          className={`relative text-left rounded-xl p-5 border transition-colors duration-state-change ease-state-change ${
+                            isSelected
+                              ? 'bg-surface-card border-primary'
+                              : 'bg-surface/60 border-on-surface/10 hover:bg-surface-card'
+                          }`}
+                        >
+                          {/* Step Dot on Line */}
+                          <span
+                            aria-hidden="true"
+                            className={`absolute -left-7 top-7 w-4 h-4 rounded-full border-2 ${
+                              isSelected ? 'bg-primary border-primary' : 'bg-surface border-outline-strong'
+                            }`}
+                          />
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container tabular-nums">
+                              Tahap {item.step} · {item.window}
+                            </span>
+                            {isSelected && <LucideIcon name="chevron-right" className="w-4 h-4 text-primary" />}
+                          </div>
+                          <h3 className="font-title text-title-lg text-on-surface">{item.title}</h3>
+                          <p className="font-body text-body-sm text-on-surface-muted mt-1 text-balance">{item.summary}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Right: Active Step Detail Card */}
+                  <div className="lg:col-span-6 bg-surface-card border border-on-surface/10 rounded-2xl p-6 lg:p-10 flex flex-col gap-gutter-lg sticky top-28">
+                    <div className="flex items-center justify-between border-b border-on-surface/10 pb-4">
+                      <span className="inline-flex items-center rounded-full bg-surface-sage text-on-surface-sage px-4 py-1 font-label text-label-md tabular-nums">
+                        Tahap {activeStep.step} — {activeStep.window}
+                      </span>
+                      <LucideIcon name="calendar" className="w-5 h-5 text-primary" />
+                    </div>
+
+                    <h3 className="font-headline text-headline-md text-on-surface">
+                      {activeStep.title}
+                    </h3>
+
+                    <p className="font-body text-body-lg text-on-surface-muted text-pretty">
+                      {activeStep.detail}
+                    </p>
+
+                    <div className="bg-surface-stone rounded-xl p-4 flex items-start gap-3">
+                      <LucideIcon name="info" className="w-5 h-5 text-primary mt-0.5" />
+                      <p className="font-body text-body-sm text-on-surface">{activeStep.deliverable}</p>
+                    </div>
+
+                    <div className="pt-2">
+                      <MagneticButton
+                        onClick={() => setVisitModalOpen(true)}
+                        className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary text-on-primary px-7 py-3.5 font-label text-label-lg hover:bg-primary-hover"
+                      >
+                        <span>Mulai Tahap Pertama</span>
+                        <LucideIcon name="arrow-up-right" className="w-4 h-4" />
+                      </MagneticButton>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 8. SUARA ORANG TUA & ALUMNI (MINIMALIST CAROUSEL) */}
+            <section id="suara" className="px-gutter-lg lg:px-gutter-xl py-section-md lg:py-section-lg max-w-5xl mx-auto">
+              <div className="flex flex-col gap-gutter-xl scroll-fade">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-label text-label-sm uppercase tracking-widest text-on-accent-container">Suara Orang Tua &amp; Alumni</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrevTestimonial}
+                      aria-label="Kutipan sebelumnya"
+                      data-component-id="button-icon"
+                      data-component-type="button"
+                      data-component-variant="icon"
+                      className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card text-on-surface border border-on-surface/10 transition-colors duration-state-change hover:bg-primary hover:text-on-primary"
+                    >
+                      <LucideIcon name="arrow-left" className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextTestimonial}
+                      aria-label="Kutipan berikutnya"
+                      data-component-id="button-icon"
+                      data-component-type="button"
+                      data-component-variant="icon"
+                      className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card text-on-surface border border-on-surface/10 transition-colors duration-state-change hover:bg-primary hover:text-on-primary"
+                    >
+                      <LucideIcon name="arrow-right" className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <figure key={testimonialIdx} className="panel-animate bg-surface-stone border border-on-surface/10 rounded-2xl p-8 lg:p-12 flex flex-col gap-gutter-lg">
+                  <blockquote className="font-quote italic text-headline-md lg:text-quote-serif text-on-surface text-pretty">
+                    &ldquo;{TESTIMONIALS[testimonialIdx].quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-on-surface/10">
+                    <div>
+                      <div className="font-title text-title-md text-on-surface">{TESTIMONIALS[testimonialIdx].author}</div>
+                      <div className="font-body text-body-sm text-on-surface-muted">{TESTIMONIALS[testimonialIdx].role}</div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {TESTIMONIALS.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setTestimonialIdx(idx)}
+                          aria-label={`Lihat kutipan ${idx + 1}`}
+                          className={`h-2 rounded-full transition-colors duration-state-change ${
+                            idx === testimonialIdx ? 'w-8 bg-primary' : 'w-2 bg-outline-strong/40'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            {/* 9. EDITORIAL CAMPUS VISIT BANNER */}
+            <section id="kunjungan" className="px-gutter-lg lg:px-gutter-xl pb-section-md max-w-7xl mx-auto scroll-fade">
+              <div className="bg-primary text-on-primary rounded-2xl p-8 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+                <div className="lg:col-span-8 flex flex-col gap-gutter-md">
+                  <span className="font-label text-label-sm uppercase tracking-widest text-ochre-tint">Kunjungan Kampus</span>
+                  <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance">
+                    Rasakan langsung ketenangan dan kehangatan ruang belajar kami bersama keluarga.
+                  </h2>
+                  <p className="font-body text-body-md text-on-primary/80 max-w-prose text-pretty">
+                    Kami membuka sesi tur kampus privat setiap Selasa dan Sabtu pagi. Ayah dan Bunda dapat mengamati aktivitas kelas serta berdiskusi langsung dengan tim pendidik.
+                  </p>
+                </div>
+                <div className="lg:col-span-4 flex lg:justify-end">
+                  <MagneticButton
+                    onClick={() => setVisitModalOpen(true)}
+                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-surface text-on-surface px-7 py-4 font-label text-label-lg hover:bg-surface-stone"
+                  >
+                    <span>Jadwalkan Kunjungan Kampus</span>
+                    <LucideIcon name="arrow-up-right" className="w-4 h-4" />
+                  </MagneticButton>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          {/* EDITORIAL FOOTER */}
+          <footer className="border-t border-on-surface/10 bg-surface-stone px-gutter-lg lg:px-gutter-xl py-section-sm">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+              <div className="md:col-span-5 flex flex-col gap-4">
+                <BrandLogo />
+                <p className="font-body text-body-sm text-on-surface-muted max-w-sm text-pretty">
+                  Yayasan Aksara Hikmah Indonesia merawat pendidikan Islam modern yang berakar pada adab, kedalaman literasi, dan kepedulian terhadap sesama.
+                </p>
+              </div>
+
+              <div className="md:col-span-3 flex flex-col gap-3">
+                <span className="font-label text-label-sm uppercase tracking-widest text-on-surface">Tautan Cepat</span>
+                <a href="#filosofi" className="font-body text-body-sm text-on-surface-muted hover:text-primary">Filosofi Pendidikan</a>
+                <a href="#jenjang" className="font-body text-body-sm text-on-surface-muted hover:text-primary">Jenjang PAUD – SMA</a>
+                <a href="#keunggulan" className="font-body text-body-sm text-on-surface-muted hover:text-primary">Kurikulum &amp; Kehidupan Kampus</a>
+                <a href="#ppdb" className="font-body text-body-sm text-on-surface-muted hover:text-primary">Informasi PPDB 2026/2027</a>
+              </div>
+
+              <div className="md:col-span-4 flex flex-col gap-3">
+                <span className="font-label text-label-sm uppercase tracking-widest text-on-surface">Kampus Terpadu</span>
+                <p className="font-body text-body-sm text-on-surface-muted">
+                  Jl. Lembah Cendekia No. 18, Cimenyan, Kab. Bandung, Jawa Barat 40191
+                </p>
+                <p className="font-body text-body-sm text-on-surface-muted tabular-nums text-balance">
+                  Sekretariat: +62 22 8740 1920 · WhatsApp: +62 812 2400 8819
+                </p>
+                <p className="font-body text-body-sm text-on-surface-muted">
+                  salam@aksarahikmah.sch.id
+                </p>
+              </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-on-surface/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-surface-muted">
+              <span>&copy; 2026 Yayasan Aksara Hikmah Indonesia. Seluruh hak cipta dilindungi.</span>
+              <span>Dibangun dengan ketenangan adab &amp; ketekunan ilmu.</span>
+            </div>
+          </footer>
+
+          {/* CAMPUS VISIT / PPDB MODAL */}
+          {visitModalOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modal-title"
+              className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-on-surface/40 backdrop-blur-sm"
+            >
+              <div className="bg-surface border border-on-surface/10 rounded-2xl max-w-lg w-full p-6 lg:p-8 flex flex-col gap-gutter-lg">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span className="font-label text-label-sm uppercase tracking-widest text-accent">PPDB &amp; Tur Kampus</span>
+                    <h2 id="modal-title" className="font-headline text-headline-md text-on-surface mt-1">
+                      Jadwalkan Kunjungan Kampus
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { setVisitModalOpen(false); setVisitSubmitted(false); }}
+                    aria-label="Tutup formulir"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-stone text-on-surface"
+                  >
+                    <LucideIcon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {visitSubmitted ? (
+                  <div className="bg-surface-sage border border-on-surface/10 rounded-xl p-6 flex flex-col gap-3">
+                    <div className="flex items-center gap-2 text-on-surface-sage font-title text-title-md">
+                      <LucideIcon name="check-circle" className="w-5 h-5" />
+                      <span>Permintaan Kunjungan Tercatat</span>
+                    </div>
+                    <p className="font-body text-body-md text-on-surface-sage/90">
+                      Tim Admisi Yayasan Aksara Hikmah Indonesia akan menghubungi Ayah/Bunda melalui WhatsApp dalam 1x24 jam kerja untuk konfirmasi jadwal tur privat.
+                    </p>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setVisitSubmitted(true);
+                    }}
+                    className="flex flex-col gap-4"
+                  >
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-label-md text-on-surface">Nama Lengkap Orang Tua</span>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Contoh: Ibu Nadia Permatasari"
+                        className="rounded-md border border-outline bg-surface-card px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-label-md text-on-surface">Nomor WhatsApp Aktif</span>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="0812-xxxx-xxxx"
+                        className="rounded-md border border-outline bg-surface-card px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-label-md text-on-surface">Jenjang yang Diminati</span>
+                      <select className="rounded-md border border-outline bg-surface-card px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                        <option>TK / PAUD (Usia 4–6 Tahun)</option>
+                        <option>SD (Usia 7–12 Tahun)</option>
+                        <option>SMP (Usia 13–15 Tahun)</option>
+                        <option>SMA / Boarding (Usia 16–18 Tahun)</option>
+                      </select>
+                    </label>
+                    <button
+                      type="submit"
+                      className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg hover:bg-primary-hover"
+                    >
+                      <span>Kirim Permintaan Kunjungan</span>
+                      <LucideIcon name="arrow-right" className="w-4 h-4" />
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+
+</body></html>
